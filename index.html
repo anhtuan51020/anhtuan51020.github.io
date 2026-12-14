@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Anh Tuấn | Full-stack Engineer: legacy migrations, performance, AI-assisted delivery</title>
+  <meta name="description" content="Full-stack engineer (Java, Spring Boot, Angular, PostgreSQL, Kubernetes). Migrated a 3M-row reporting system and a Flask SSO to modern stacks, cut a 22 s API to under 1 s. Open to remote work." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2338bdf8'/><text x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230f172a'>&lt;/&gt;</text></svg>" />
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#4ade80; --bad:#f87171; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f8fafc; --card:#fff; --line:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#0369a1; --ok:#15803d; --bad:#b91c1c; }
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:64px; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    nav { position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    nav .in { max-width:960px; margin:0 auto; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:.92rem; }
+    nav ul a { color:var(--muted); } nav ul a:hover { color:var(--accent); text-decoration:none; }
+    .logo { font-weight:700; color:var(--text); }
+    section { padding:72px 24px; max-width:960px; margin:0 auto; }
+    h1 { font-size:clamp(2.2rem,5vw,3.2rem); line-height:1.15; }
+    h2 { font-size:1.8rem; margin-bottom:28px; }
+    h2::after { content:""; display:block; width:48px; height:3px; background:var(--accent); margin-top:8px; border-radius:2px; }
+    h3 { font-size:1.1rem; }
+    .muted { color:var(--muted); } .meta { color:var(--muted); font-size:.9rem; }
+    .lead { max-width:720px; }
+    .hero { min-height:78vh; display:flex; flex-direction:column; justify-content:center; }
+    .badge { display:inline-flex; align-items:center; gap:8px; width:fit-content; border:1px solid var(--line); background:var(--card); padding:4px 14px; border-radius:999px; font-size:.88rem; margin-bottom:20px; }
+    .badge::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--ok); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { padding:10px 20px; border-radius:8px; border:1px solid var(--accent); color:var(--accent); font-weight:600; }
+    .btn.primary { background:var(--accent); color:var(--bg); } .btn:hover { text-decoration:none; opacity:.85; }
+
+    .stats { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:40px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+    .stat b { display:block; font-size:1.9rem; color:var(--accent); line-height:1.2; }
+    .stat span { color:var(--muted); font-size:.9rem; }
+
+    .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+    .card { background:var(--card); border:1px solid var(--line); padding:24px; border-radius:12px; display:flex; flex-direction:column; gap:10px; }
+    .card.wide { grid-column:1 / -1; }
+    .card ul { padding-left:20px; color:var(--muted); } .card li { margin:3px 0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid var(--line); padding:3px 12px; border-radius:999px; font-size:.85rem; }
+    .tag { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:600; }
+    .note { font-size:.85rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px; margin-top:auto; }
+
+    table { width:100%; border-collapse:collapse; font-size:.93rem; }
+    th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+    td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .good { color:var(--ok); font-weight:600; } .bad { color:var(--bad); }
+    .bars { display:grid; gap:10px; margin-top:6px; }
+    .bar { display:grid; grid-template-columns:150px 1fr 90px; gap:12px; align-items:center; font-size:.9rem; }
+    .bar i { display:block; height:14px; border-radius:7px; background:var(--bad); min-width:3px; }
+    .bar i.ok { background:var(--ok); }
+    .bar em { font-style:normal; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+    @media (max-width:600px) { .bar { grid-template-columns:1fr; gap:2px; } .bar em { text-align:left; } }
+
+    footer { text-align:center; color:var(--muted); padding:32px 24px; font-size:.9rem; border-top:1px solid var(--line); }
+    @media (max-width:600px) { nav .logo { display:none; } section { padding:56px 20px; } }
+    @media print { nav,.actions { display:none; } body { background:#fff; color:#000; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top">Nguyễn Anh Tuấn</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#migration">Migrations</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#ai">AI workflow</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <span class="badge">Available for remote work · evenings &amp; weekends (GMT+7)</span>
+    <h1>Nguyễn Anh Tuấn</h1>
+    <p class="muted" style="font-size:1.3rem; margin-top:8px;">Full-stack Engineer · Legacy migrations · Performance · AI-assisted delivery</p>
+    <p class="lead" style="margin-top:20px;">
+      I move large production systems off legacy stacks without losing data, then make them fast.
+      Recent work: a multi-tenant reporting platform (Spring Boot + Angular + PostgreSQL), a Flask-to-Spring-Boot SSO rewrite,
+      and a document-export microservice, all delivered with an AI-first, gate-driven workflow (about 97% of the code I added in the migration work was AI-generated, then human-reviewed and test-gated).
+    </p>
+    <div class="stats">
+      <div class="stat"><b>22 s → &lt;1 s</b><span>dashboard count API on a 6M-row table</span></div>
+      <div class="stat"><b>3.09M rows</b><span>V1 data rows audited for migration (490 reports, 375K files)</span></div>
+      <div class="stat"><b>22 findings</b><span>legacy SSO vulnerabilities catalogued and fixed by design (4 critical)</span></div>
+      <div class="stat"><b>~97%</b><span>of the code I added in the SSO rewrite and the report V2 migration work (since Aug 2026) came from AI-assisted commits</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="mailto:anhtuan51020@gmail.com">Contact me</a>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Main projects</h2>
+    <div class="stats" style="margin:0 0 28px;">
+      <div class="stat"><b>~200K lines</b><span>Report backend: 2,100 Java files, 138 controllers, 941 test files, 282 DB changelogs</span></div>
+      <div class="stat"><b>~271K lines</b><span>Report frontend: 1,263 TypeScript files, 691 spec files</span></div>
+      <div class="stat"><b>~46K lines</b><span>New SSO backend: 585 files, 348 test files; frontend 318 files, 203 specs</span></div>
+      <div class="stat"><b>~5 months</b><span>SSO rewrite, first commit to now: 866 commits (Jul–Dec 2026)</span></div>
+    </div>
+    <div class="grid">
+
+      <article class="card wide">
+        <span class="tag">1 · Reporting platform (V2)</span>
+        <h3>Multi-tenant Reporting System</h3>
+        <p class="muted">Organisations design report templates, assign them to units by period, collect data in a spreadsheet-style editor,
+          approve through state workflows, and aggregate results. Four report types (data, Word, list, survey), Excel import/export,
+          AI-generated charts and callbacks to external systems.</p>
+        <ul>
+          <li><b>Backend:</b> Spring Boot 4 / Java 25, PostgreSQL + Liquibase, Keycloak SSO (JWT), custom two-level cache (Redis + Caffeine), WebSocket notifications.</li>
+          <li><b>Frontend:</b> Angular 21 standalone, zoneless, Nx, NgRx, runtime-configurable API/SSO endpoints.</li>
+          <li><b>Ops:</b> Docker, Helm/Kubernetes, JMeter load tests, JaCoCo ≥ 50% gate, security remediation after pentest/Fortify scans.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4</span><span class="chip">Angular 21</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Keycloak</span><span class="chip">Helm</span></div>
+        <p class="note">Private, production codebase. Architecture walkthrough on request.</p>
+      </article>
+
+      <article class="card wide">
+        <span class="tag">2 · Identity</span>
+        <h3>SSO Server Rewrite (Flask → Spring Boot)</h3>
+        <p class="muted">Replaced a heavily customised Flask-AppBuilder SSO and micro-frontend shell with a Spring Boot 4 / Java 21 backend and an Angular 21 admin UI,
+          keeping every login provider (DB, LDAP, OAuth/OIDC, CAS, national eID, 2FA/TOTP) and the legacy database schema compatible.</p>
+        <ul>
+          <li>Strangler-fig rollout behind Nginx: route one path at a time, share the Redis token store and JWT algorithm during transition, switch Flask off last.</li>
+          <li>Security audit of the legacy app drove the design: JWT algorithm confusion, hard-coded secrets, unauthenticated token endpoints, IDOR on WebSocket rooms, disabled TLS verification all closed at the root.</li>
+          <li>Env-driven config, Testcontainers integration tests, Spotless + Checkstyle + JaCoCo gates; maintained a themed ng-zorro fork as the shared UI library.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot 4</span><span class="chip">Angular 21</span><span class="chip">Redis</span><span class="chip">Testcontainers</span><span class="chip">Nginx</span></div>
+        <p class="note">Private codebase. Architecture walkthrough on request.</p>
+      </article>
+
+      <article class="card wide">
+        <span class="tag">3 · Microservice</span>
+        <h3>HTML Export Service</h3>
+        <p class="muted">Standalone Docker image with a FastAPI API that exports HTML or Markdown to Word (.docx) and PDF, with paragraph, page and table configuration and a fast preview endpoint.</p>
+        <ul>
+          <li>LibreOffice runs warm as a long-lived <code>unoserver</code> daemon, so conversions skip the cold-start cost.</li>
+          <li>PDF is always produced via HTML → DOCX → PDF so it matches the Word output exactly.</li>
+          <li>Conversion is deliberately sequential (one worker); throughput scales horizontally behind a load balancer. Real Times New Roman fonts baked into the image; assert-based self-check for the pure logic.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LibreOffice</span><span class="chip">Docker</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Migration -->
+  <section id="migration">
+    <h2>Migrating legacy systems</h2>
+    <div class="grid">
+      <article class="card wide">
+        <span class="tag">Reporting V1 → V2</span>
+        <h3>Data migration without losing a single user value</h3>
+        <p class="muted">I started with a read-only audit of the V1 database, so risks were counted before any data moved:</p>
+        <table>
+          <tr><th>Audit finding (V1 data)</th><th>Scale</th></tr>
+          <tr><td>Data rows / reports</td><td class="num">3,088,591 rows · 490 reports</td></tr>
+          <tr><td>Report columns</td><td class="num">27,710</td></tr>
+          <tr><td>Uploaded files</td><td class="num">375,219 records · 408,914 path tokens in cells</td></tr>
+          <tr><td>Attachment cells stored as 4 different path-separator styles</td><td class="num">204,419</td></tr>
+          <tr><td>Dropdown cells checked against catalogues</td><td class="num">1,317,333 (44,995 not in catalogue, thousands holding multiple values)</td></tr>
+          <tr><td>Mixed date formats (dd-MM-yyyy, dd/MM/yyyy, ISO, multi-date)</td><td class="num">~380K cells reviewed</td></tr>
+          <tr><td>Path-traversal (<code>..</code>) in stored file links</td><td class="num">2,475 flagged</td></tr>
+        </table>
+        <p class="muted" style="margin-top:10px;">What I built from the audit:</p>
+        <ul>
+          <li>Removed the fixed 150-numeric / 60-text column cap: every cell now lives in a JSONB column keyed by field code, with per-cell metadata (e.g. "copied from previous period") that V1 could not store.</li>
+          <li>Normalisers per column type (attachments → structured JSON, multi-select, dates) with one rule: dedupe, never drop a differing value.</li>
+          <li>Dual-write transition: the app reads JSONB first and falls back to the old columns, so it runs normally during backfill; legacy jobs still see V1-formatted flat columns.</li>
+          <li>Background, resumable backfill (batch 1,000 × 32 workers, Postgres advisory lock against double runs, SUPER_ADMIN-only, live progress page, safe re-run).</li>
+          <li>Read-only validation SQL that must return zero rows for lost, extra or altered values; documented one-line rollback.</li>
+          <li>Also handled: grant/permission decentralisation, document-upload migration, V1→V2 row mapping and state mapping checklists.</li>
+        </ul>
+        <p class="note">Figures come from the read-only audit of a V1 database copy. Add your own go-live result here (run time, data-loss check = 0).</p>
+      </article>
+
+      <article class="card wide">
+        <span class="tag">SSO legacy → new</span>
+        <h3>From a Flask monolith to Spring Boot, one path at a time</h3>
+        <table>
+          <tr><th>Legacy security audit</th><th>Count</th></tr>
+          <tr><td>Critical (token forgery, hard-coded keys, unauthenticated RCE / auth bypass)</td><td class="num">4</td></tr>
+          <tr><td>High</td><td class="num">7</td></tr>
+          <tr><td>Medium (default blank password, weak token endpoints, WebSocket IDOR, TLS verify off…)</td><td class="num">7</td></tr>
+          <tr><td>Low (CVE-laden dependencies, AES-ECB, verbose token logging, missing HSTS…)</td><td class="num">4</td></tr>
+        </table>
+        <ul>
+          <li>Documented the full feature inventory first (auth providers, RBAC, multi-tenancy, branding, service orchestration, sync) so nothing was dropped.</li>
+          <li>Chose strangler-fig over big-bang: zero cut-over weekend, Flask stays as fallback until the last path moves.</li>
+          <li>Closed the highest-leverage issues first (JWT algorithm pinning, secret rotation) because they amplified most of the others.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Performance -->
+  <section id="performance">
+    <h2>Performance &amp; reliability</h2>
+    <div class="grid">
+      <article class="card wide">
+        <span class="tag">Case study</span>
+        <h3>Dashboard counts: ~22 s → under 1 s</h3>
+        <p class="muted">The "my reports" tabs (todo, handled by others, completed, shared, overdue) ran five sequential window-function scans over a 6M-row table growing ~100K/day. Measured with <code>EXPLAIN ANALYZE</code> on staging:</p>
+        <div class="bars">
+          <div class="bar"><span>Original (5 scans)</span><i style="width:100%"></i><em>~22,000 ms</em></div>
+          <div class="bar"><span>Single-query merge</span><i style="width:100%"></i><em>~45,853 ms</em></div>
+          <div class="bar"><span>DISTINCT ON, 5×</span><i style="width:30%"></i><em>3–10 s</em></div>
+          <div class="bar"><span>5 × GROUP BY + 5 indexes</span><i class="ok" style="width:4%"></i><em class="good">&lt; 1,000 ms</em></div>
+        </div>
+        <ul>
+          <li>Found that merging into one query was <b>slower</b> (JIT compiling ~100 functions added ~15 s, planner picked a disk-sorting merge join) and that a 266 ms "index-only" variant returned <b>wrong data</b>, so correctness was checked against the original semantics before shipping.</li>
+          <li>Applied each filter's condition before de-duplication, as the original query did; JIT functions dropped 572 → 61.</li>
+          <li>Added five targeted indexes (including a corrected column order and partial indexes), created concurrently so writes were never blocked.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Two-level cache</h3>
+        <p class="muted">Custom hybrid cache: shared Redis (L2) plus per-pod Caffeine (L1) for near-static data, version-based invalidation, and a 3–5 s L1 cache on version keys to protect Redis. Designed for a 30K concurrent-user peak.</p>
+      </article>
+      <article class="card">
+        <h3>Incident post-mortem</h3>
+        <p class="muted">A production slowdown (22 HTTP 500s, APIs at 3–7 s) traced to an HTTP client pool left at its default of 2 connections per route. Raised and made configurable, added pool metrics (<code>pending</code> counters, <code>[HTTP-POOL]</code> logging) and a written runbook.</p>
+      </article>
+      <article class="card">
+        <h3>Load testing</h3>
+        <p class="muted">JMeter plans for login, data entry, design updates and progress screens, with generated workbooks from 10 to 150 columns and up to 50,000 rows, plus Vegeta scripts for API checks.</p>
+      </article>
+      <article class="card">
+        <h3>Quality gates</h3>
+        <p class="muted">Coverage threshold (JaCoCo ≥ 50%), Spotless/Checkstyle/ESLint, Sonar scan config, and a documented cache-debt and IDOR review for new endpoints.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai">
+    <h2>AI in my workflow</h2>
+    <p class="muted lead" style="margin-bottom:24px;">I use Claude Code as a daily engineering tool, with structure around it so speed does not cost quality.</p>
+    <div class="grid">
+      <div class="card"><h3>Share of work (by lines of code)</h3>
+        <p class="muted">Lines of source code I added (Java, TypeScript, HTML/SCSS, SQL, YAML; lock files and generated output excluded, merges excluded), split by whether the commit carries a Claude co-author trailer.</p>
+        <table>
+          <tr><th>Scope</th><th>Lines I added</th><th>AI share</th></tr>
+          <tr><td>SSO rewrite (Jul–Dec 2026)</td><td class="num">271,573</td><td class="num good">97.6%</td></tr>
+          <tr><td>Report backend, since Aug 2026</td><td class="num">~296K</td><td class="num good">~97%</td></tr>
+          <tr><td>Report frontend, since Aug 2026</td><td class="num">~175K</td><td class="num good">~97%</td></tr>
+          <tr><td>Report backend, since May 2026</td><td class="num">~718K</td><td class="num">~90%</td></tr>
+          <tr><td>Report frontend, since May 2026</td><td class="num">~636K</td><td class="num">~86%</td></tr>
+          <tr><td>Report backend, full history</td><td class="num">1,233,449</td><td class="num">64%</td></tr>
+          <tr><td>Report frontend, full history</td><td class="num">1,480,617</td><td class="num">55%</td></tr>
+        </table>
+        <p class="meta">The full-history figures are lower because the report project ran for four months (from Nov 2025) before I adopted AI coding in March 2026. Only commits with the trailer count as AI, so hand-edited or untagged AI code makes the real share higher.</p>
+      </div>
+      <div class="card"><h3>Role-based agent pipeline</h3>
+        <p class="muted">Ten defined roles (BA, solution architect, tech lead, backend/frontend dev, designer, security, tester, DevOps, PM) with hard gates enforced by hooks: plan → implement → auto-test → tech-lead gate → security gate → tester → auto-commit.</p></div>
+      <div class="card"><h3>AI for the boring, risky parts</h3>
+        <p class="muted">Audits of legacy code (the 22 SSO findings with file and line evidence), migration planning and review, SQL EXPLAIN analysis, and custom skills that scan for architecture and security issues before release.</p></div>
+      <div class="card"><h3>Guardrails</h3>
+        <p class="muted">Every change runs through tests, formatting and static analysis; security review is a gate, not an afterthought; docs and runbooks are written alongside the code. AI also ships inside the product: AI chart generation from report data.</p></div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Backend</h3><div class="chips"><span class="chip">Java 21 / 25</span><span class="chip">Spring Boot 4</span><span class="chip">Python / FastAPI</span><span class="chip">REST · WebSocket</span><span class="chip">JWT · Keycloak</span></div></div>
+      <div class="card"><h3>Frontend</h3><div class="chips"><span class="chip">Angular 21</span><span class="chip">TypeScript</span><span class="chip">NgRx</span><span class="chip">Nx</span><span class="chip">ng-zorro</span><span class="chip">ECharts</span></div></div>
+      <div class="card"><h3>Data &amp; performance</h3><div class="chips"><span class="chip">PostgreSQL tuning</span><span class="chip">Liquibase</span><span class="chip">JSONB</span><span class="chip">Redis</span><span class="chip">Caffeine</span><span class="chip">JMeter</span></div></div>
+      <div class="card"><h3>DevOps</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Nginx</span><span class="chip">Keycloak deploy</span></div></div>
+      <div class="card"><h3>Security</h3><div class="chips"><span class="chip">Legacy code audits</span><span class="chip">OWASP</span><span class="chip">Fortify / pentest remediation</span><span class="chip">IDOR · JWT hardening</span></div></div>
+      <div class="card"><h3>Practice</h3><div class="chips"><span class="chip">Strangler-fig migration</span><span class="chip">Testcontainers</span><span class="chip">AI-assisted delivery</span><span class="chip">Async documentation</span></div></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="muted lead">Looking for part-time or contract remote work, outside my regular hours (GMT+7). I work async-first: written specs, small PRs and clear runbooks.
+      Happy to walk through any of the case studies above.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:anhtuan51020@gmail.com">anhtuan51020@gmail.com</a>
+      <a class="btn" href="https://github.com/anhtuan51020" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Nguyễn Anh Tuấn</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
